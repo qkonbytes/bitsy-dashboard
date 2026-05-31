@@ -1,0 +1,56 @@
+{
+  "client": {
+    "name": "Acme Store",
+    "period": "May 2025"
+  },
+  "kpis": [
+    {
+      "id": "total_revenue",
+      "label": "Total Revenue",
+      "value": 142850.00,
+      "format": "currency",
+      "change": 12.4,
+      "change_direction": "up",
+      "sparkline": [98000, 105000, 112000, 108000, 119000, 131000, 142850]
+    },
+    {
+      "id": "ad_spend",
+      "label": "Ad Spend",
+      "value": 18420.00,
+      "format": "currency",
+      "change": 4.2,
+      "change_direction": "up",
+      "sparkline": [14000, 15200, 16100, 15800, 17000, 17900, 18420]
+    },
+    {
+      "id": "blended_roas",
+      "label": "Blended ROAS",
+      "value": 7.76,
+      "format": "multiplier",
+      "change": 7.9,
+      "change_direction": "up",
+      "sparkline": [6.2, 6.5, 6.8, 6.6, 7.1, 7.4, 7.76]
+    },
+    {
+      "id": "orders",
+      "label": "Orders",
+      "value": 1284,
+      "format": "number",
+      "change": 9.1,
+      "change_direction": "up",
+      "sparkline": [980, 1020, 1090, 1060, 1150, 1210, 1284]
+    }
+  ],
+  "revenue_chart": {
+    "labels": ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"],
+    "shopify": [52000, 89000, 61000, 74000, 88000, 112000, 142850],
+    "google": [18000, 31000, 22000, 27000, 32000, 41000, 52300],
+    "meta": [14000, 24000, 17000, 21000, 25000, 33000, 41200]
+  },
+  "channel_breakdown": [
+    { "channel": "Shopify Organic", "revenue": 68000, "percentage": 47.6 },
+    { "channel": "Google Ads", "revenue": 52300, "percentage": 36.6 },
+    { "channel": "Meta Ads", "revenue": 41200, "percentage": 28.8 },
+    { "channel": "Email", "revenue": 12400, "percentage": 8.7 }
+  ]
+}
