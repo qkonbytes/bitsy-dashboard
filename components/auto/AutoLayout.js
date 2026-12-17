@@ -17,7 +17,7 @@ const Icon = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 
 // The other Bitsy products run in their own Vercel projects; their tabs show them inside the dashboard.
 export const SALES_URL = (process.env.NEXT_PUBLIC_SALES_APP_URL || 'https://bitsy-sales.com').trim()
-export const BRIDGE_URL = (process.env.NEXT_PUBLIC_BRIDGE_APP_URL || 'https://bridge.bitsy-dashboard.com').trim()
+export const BRIDGE_URL = (process.env.NEXT_PUBLIC_BRIDGE_APP_URL || 'https://bitsy-bridge.vercel.app/').trim()
 
 const STAFF_NAV = [
   ['/auto', 'Dashboard', I.dash], ['/auto/customers', 'Customers', I.cust], ['/auto/analytics', 'Analytics', I.ana],
