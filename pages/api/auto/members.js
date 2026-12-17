@@ -24,7 +24,7 @@ export default route({
     const b = body(req)
     const email = String(b.email || '').trim().toLowerCase()
     if (!emailOk(email)) throw new HttpError(400, 'Please enter a valid email address.')
-    if (!getSupabaseAdmin()) throw new HttpError(503, 'SUPABASE_SERVICE_ROLE_KEY is not set, so logins cannot be created.')
+    if (!getSupabaseAdmin()) throw new HttpError(503, 'DASHBOARD_SUPABASE_SERVICE_ROLE_KEY is not set, so logins cannot be created.')
     const origin = (process.env.APP_URL || `https://${req.headers.host}`).replace(/\/+$/, '')
 
     if (b.type === 'staff') {
