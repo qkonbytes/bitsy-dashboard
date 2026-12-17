@@ -15,6 +15,10 @@ const I = {
 }
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
 
+// The other Bitsy products run in their own Vercel projects; their tabs show them inside the dashboard.
+export const SALES_URL = (process.env.NEXT_PUBLIC_SALES_APP_URL || 'https://bitsy-sales.com').trim()
+export const BRIDGE_URL = (process.env.NEXT_PUBLIC_BRIDGE_APP_URL || 'https://bridge.bitsy-dashboard.com').trim()
+
 const STAFF_NAV = [
   ['/auto', 'Dashboard', I.dash], ['/auto/customers', 'Customers', I.cust], ['/auto/analytics', 'Analytics', I.ana],
   ['/auto/partner', 'Partner dashboard', I.part], ['/auto/settings', 'Settings', I.set],
@@ -36,7 +40,8 @@ export default function AutoLayout({ title, staffOnly = true, product = 'auto', 
     </div></div>
   )
 
-  const nav = me.role === 'partner' ? [['/auto/partner', 'Dashboard', I.dash]] : product === 'sales' ? [['/sales', 'Billing and payments', I.dash], [process.env.NEXT_PUBLIC_SALES_APP_URL || 'https://bitsy-sales.com', 'Open Sales in new tab', I.ext]] : STAFF_NAV
+  const nav = me.role === 'partner' ? [['/auto/partner', 'Dashboard', I.dash]] : product === 'sales' ? [['/sales', 'Billing and payments', I.dash], [SALES_URL, 'Open Sales in new tab', I.ext]]
+    : product === 'bridge' ? [['/bridge', 'Bitsy Bridge', I.dash], [BRIDGE_URL, 'Open Bridge in new tab', I.ext]] : STAFF_NAV
   const active = (href) => href === '/auto' || href === '/sales' ? router.pathname === href : router.pathname.startsWith(href)
   return (
     <div className="ba ba-app">
@@ -47,7 +52,7 @@ export default function AutoLayout({ title, staffOnly = true, product = 'auto', 
           <div className="ba-prod" role="group" aria-label="Bitsy product">
             <Link href="/auto" aria-current={product === 'auto' ? 'true' : undefined}>Auto</Link>
             <Link href="/sales" aria-current={product === 'sales' ? 'true' : undefined}>Sales</Link>
-            <button disabled title="Coming soon">Bridge</button>
+            <Link href="/bridge" aria-current={product === 'bridge' ? 'true' : undefined}>Bridge</Link>
           </div>
         )}
         <nav className="ba-nav">
@@ -60,7 +65,7 @@ export default function AutoLayout({ title, staffOnly = true, product = 'auto', 
         </nav>
         <div className="ba-who"><b>{me.role === 'partner' ? me.partner?.name : me.name}</b><span>{me.role === 'partner' ? 'Partner · Bitsy Auto' : `${me.email} · ${me.role}`}</span></div>
       </aside>
-      <main className={product === 'sales' ? 'ba-main ba-full' : 'ba-main'}>{typeof children === 'function' ? children(me) : children}</main>
+      <main className={product === 'auto' ? 'ba-main' : 'ba-main ba-full'}>{typeof children === 'function' ? children(me) : children}</main>
     </div>
   )
 }
