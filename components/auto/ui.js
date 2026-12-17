@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Chart as ChartJS, BarElement, CategoryScale, LinearScale, Tooltip } from 'chart.js'
 import { Bar } from 'react-chartjs-2'
 import { kf, fmt, pc } from '../../lib/auto/client'
+import { useTheme } from '../../lib/theme'
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip)
 
@@ -27,20 +28,22 @@ export function Bars({ rows, total, numbered }) {
 
 // Bar chart; `ghost` adds dashed "projected" bars stacked on top.
 export function CallsChart({ labels, actual, ghost, height = 240, unit = 'calls', titles }) {
+  const dark = useTheme().shown === 'dark'
+  const tick = dark ? '#97a3bd' : '#6b7280', grid = dark ? '#22304d' : '#e9ecf2', bar = dark ? '#3d7bff' : '#0055FF'
   const data = {
     labels,
     datasets: [
-      { label: 'Actual', data: actual, backgroundColor: '#0055FF', borderRadius: 3, stack: 's' },
-      ...(ghost ? [{ label: 'Projected', data: ghost, backgroundColor: 'rgba(0,85,255,.12)', borderColor: '#0055FF', borderWidth: 1, borderDash: [3, 2], borderRadius: 3, stack: 's' }] : []),
+      { label: 'Actual', data: actual, backgroundColor: bar, borderRadius: 3, stack: 's' },
+      ...(ghost ? [{ label: 'Projected', data: ghost, backgroundColor: dark ? 'rgba(61,123,255,.18)' : 'rgba(0,85,255,.12)', borderColor: bar, borderWidth: 1, borderDash: [3, 2], borderRadius: 3, stack: 's' }] : []),
     ],
   }
   const options = {
     responsive: true, maintainAspectRatio: false, animation: false,
     plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => titles ? titles[it[0].dataIndex] : it[0].label, label: (it) => `${it.dataset.label}: ${fmt(it.raw)} ${unit}` } } },
-    scales: { x: { stacked: true, grid: { display: false }, ticks: { autoSkip: true, maxRotation: 0, color: '#6b7280' } },
-              y: { stacked: true, beginAtZero: true, ticks: { callback: (v) => kf(v), color: '#6b7280' }, grid: { color: '#e9ecf2' } } },
+    scales: { x: { stacked: true, grid: { display: false }, ticks: { autoSkip: true, maxRotation: 0, color: tick } },
+              y: { stacked: true, beginAtZero: true, ticks: { callback: (v) => kf(v), color: tick }, grid: { color: grid } } },
   }
-  return <div style={{ height }}><Bar data={data} options={options} /></div>
+  return <div style={{ height }}><Bar key={dark ? 'd' : 'l'} data={data} options={options} /></div>
 }
 
 export function Legend({ projected = true }) {

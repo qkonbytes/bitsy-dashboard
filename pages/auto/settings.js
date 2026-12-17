@@ -3,6 +3,7 @@ import Link from 'next/link'
 import AutoLayout from '../../components/auto/AutoLayout'
 import { Loading, ErrorBox, useToast } from '../../components/auto/ui'
 import { useAutoData, authFetch, fmt, rand, rate } from '../../lib/auto/client'
+import { useTheme, THEMES } from '../../lib/theme'
 
 const VIS = [['calls', 'Calls this month', 'Total and daily calls for their customers'], ['projection', 'Projected monthly usage', 'Month-end projection'],
   ['customers', 'Customer count', 'Number of customers and how many are active'], ['customer_list', 'Customer list with usage', 'Names, packages and calls per customer'],
@@ -37,6 +38,17 @@ function PartnerEditor({ p, canEdit, onSaved, toast }) {
   )
 }
 
+function Appearance() {
+  const { mode, setMode } = useTheme()
+  return (
+    <div className="ba-card">
+      <div className="ba-hd"><h2>Appearance</h2></div>
+      <div className="ba-seg" role="group" aria-label="Theme">{THEMES.map(([k, l]) => <button key={k} aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>)}</div>
+      <p className="ba-note" style={{ marginTop: 10 }}>Applies to you, in this browser. &ldquo;Match system&rdquo; follows your computer&apos;s light or dark setting.</p>
+    </div>
+  )
+}
+
 function Settings({ me }) {
   const { data: d, error, loading, reload } = useAutoData('/api/auto/settings')
   const [toast, toastEl] = useToast()
@@ -49,7 +61,8 @@ function Settings({ me }) {
 
   return (
     <>
-      <div className="ba-top"><div><h1>Settings</h1><p>Allowance, alerts, partners, team and packages.</p></div></div>
+      <div className="ba-top"><div><h1>Settings</h1><p>Appearance, allowance, alerts, partners, team and packages.</p></div></div>
+      <Appearance />
       <div className="ba-grid2">
         <div className="ba-card"><h2>Usage and alerts</h2>
           <div className="ba-fld"><label>Company name</label><input value={s.company} onChange={(e) => setS({ ...s, company: e.target.value })} disabled={!ce} /></div>
