@@ -27,8 +27,10 @@ export default function AutoLayout({ title, staffOnly = true, children }) {
   if (loading) return <div className="ba ba-center"><div className="ba-spin" /></div>
   if (denied) return (
     <div className="ba ba-center"><div className="ba-card" style={{ maxWidth: 440 }}>
-      <h2>No access to Bitsy Auto</h2><p className="ba-note">{denied}</p>
-      <p className="ba-note">Ask a Q-KON Bytes owner to add you in Bitsy Auto → Settings.</p>
+      <h2>{/not connected yet/.test(denied) ? 'Bitsy Auto is not set up yet' : 'No access to Bitsy Auto'}</h2><p className="ba-note">{denied}</p>
+      {/not connected yet/.test(denied)
+        ? <p className="ba-note">Add the missing settings in Vercel → Settings → Environment Variables, then redeploy.</p>
+        : <p className="ba-note">Ask a Q-KON Bytes owner to add you in Bitsy Auto → Settings.</p>}
       <div className="ba-row"><button className="ba-btn" onClick={signOut}>Sign out</button></div>
     </div></div>
   )
