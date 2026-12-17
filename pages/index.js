@@ -4,17 +4,8 @@ import { supabase } from '../lib/supabaseClient'
 
 export default function Home() {
   const router = useRouter()
-
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) router.replace('/dashboard/overview')
-      else router.replace('/login')
-    })
+    supabase.auth.getSession().then(({ data: { session } }) => router.replace(session ? '/auto' : '/login'))
   }, [])
-
-  return (
-    <div className="loading-screen">
-      <div className="spinner" />
-    </div>
-  )
+  return <div className="ba ba-center"><div className="ba-spin" /></div>
 }
