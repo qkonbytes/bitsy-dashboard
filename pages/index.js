@@ -1,13 +1,14 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { supabase } from '../lib/supabaseClient'
+import { homeFor } from '../lib/auto/client'
 
 export default function Home() {
   const router = useRouter()
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) router.replace('/dashboard/overview')
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      if (session) router.replace(await homeFor())
       else router.replace('/login')
     })
   }, [])

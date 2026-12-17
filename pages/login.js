@@ -1,6 +1,14 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { supabase } from '../lib/supabaseClient'
+import { homeFor } from '../lib/auto/client'
+
+// After sign-in: a requested /auto page, else Bitsy Auto for team and partners, else the client portal.
+async function destination(router) {
+  const next = typeof router.query.next === 'string' && router.query.next.startsWith('/auto') ? router.query.next : null
+  const home = await homeFor()
+  return home === '/auto' && next ? next : home
+}
 
 export default function Login() {
   const router = useRouter()
@@ -12,10 +20,11 @@ export default function Login() {
   const [forgotMode, setForgotMode] = useState(false)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) router.replace('/dashboard/overview')
+    if (!router.isReady) return
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      if (session) router.replace(await destination(router))
     })
-  }, [])
+  }, [router.isReady])
 
   const handleLogin = async (e) => {
     e?.preventDefault()
@@ -29,7 +38,7 @@ export default function Login() {
       setError('Incorrect email or password. Please try again.')
       setLoading(false)
     } else {
-      router.replace('/dashboard/overview')
+      router.replace(await destination(router))
     }
   }
 

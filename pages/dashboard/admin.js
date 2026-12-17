@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/router'
 import Layout from '../../components/Layout'
 import { useAuth } from '../../lib/withAuth'
+import { supabase } from '../../lib/supabaseClient'
 
 const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'dieter@qkonbytes.com'
 
@@ -59,9 +60,10 @@ export default function Admin() {
 
     setSubmitting(true)
 
+    const { data: { session } } = await supabase.auth.getSession()
     const res = await fetch('/api/onboard', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
       body: JSON.stringify(form),
     })
 

@@ -1,7 +1,17 @@
 import { supabaseAdmin } from '../../lib/supabaseAdmin'
 
+// Only the admin may onboard clients (this route creates logins with the service role key).
+const ADMINS = [process.env.ADMIN_EMAIL || process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'dieter@qkonbytes.com',
+  ...(process.env.AUTO_OWNER_EMAILS || '').split(',')].map((s) => s.trim().toLowerCase()).filter(Boolean)
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+
+  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')
+  const { data: who } = token ? await supabaseAdmin.auth.getUser(token) : { data: null }
+  if (!who?.user || !ADMINS.includes((who.user.email || '').toLowerCase())) {
+    return res.status(403).json({ error: 'Only an admin can onboard clients.' })
+  }
 
   const {
     fullName, company, email, password,
