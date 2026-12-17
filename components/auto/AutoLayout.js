@@ -11,6 +11,7 @@ const I = {
   part: <><path d="M8 12l3 3 5-6" /><rect x="3" y="3" width="18" height="18" rx="4" /></>,
   set: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></>,
   out: <path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" />,
+  ext: <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />,
 }
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
 
@@ -19,7 +20,7 @@ const STAFF_NAV = [
   ['/auto/partner', 'Partner dashboard', I.part], ['/auto/settings', 'Settings', I.set],
 ]
 
-export default function AutoLayout({ title, staffOnly = true, children }) {
+export default function AutoLayout({ title, staffOnly = true, product = 'auto', children }) {
   const router = useRouter()
   const { me, loading, denied } = useAutoAccess({ staffOnly })
   const signOut = async () => { await supabase.auth.signOut(); router.replace('/login') }
@@ -35,8 +36,8 @@ export default function AutoLayout({ title, staffOnly = true, children }) {
     </div></div>
   )
 
-  const nav = me.role === 'partner' ? [['/auto/partner', 'Dashboard', I.dash]] : STAFF_NAV
-  const active = (href) => href === '/auto' ? router.pathname === '/auto' : router.pathname.startsWith(href)
+  const nav = me.role === 'partner' ? [['/auto/partner', 'Dashboard', I.dash]] : product === 'sales' ? [['/sales', 'Billing and payments', I.dash], [process.env.NEXT_PUBLIC_SALES_APP_URL || 'https://bitsy-sales.com', 'Open Sales in new tab', I.ext]] : STAFF_NAV
+  const active = (href) => href === '/auto' || href === '/sales' ? router.pathname === href : router.pathname.startsWith(href)
   return (
     <div className="ba ba-app">
       <Head><title>{`${title || 'Bitsy Auto'} · Bitsy Dashboard`}</title></Head>
@@ -44,20 +45,22 @@ export default function AutoLayout({ title, staffOnly = true, children }) {
         <div className="ba-logo"><svg width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#0055FF" /><path d="M7 19a7 7 0 0 1 14 0" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" /><path d="M14 19l4-5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" /></svg><span>Bitsy Dashboard</span></div>
         {me.role !== 'partner' && (
           <div className="ba-prod" role="group" aria-label="Bitsy product">
-            <button aria-pressed="true">Auto</button>
-            <button disabled title="Coming soon">Sales</button>
+            <Link href="/auto" aria-current={product === 'auto' ? 'true' : undefined}>Auto</Link>
+            <Link href="/sales" aria-current={product === 'sales' ? 'true' : undefined}>Sales</Link>
             <button disabled title="Coming soon">Bridge</button>
           </div>
         )}
         <nav className="ba-nav">
           {nav.map(([href, label, icon]) => (
-            <Link key={href} href={href} aria-current={active(href) ? 'page' : undefined}><Icon d={icon} /><span>{label}</span></Link>
+            href.startsWith('http')
+              ? <a key={href} href={href} target="_blank" rel="noopener noreferrer"><Icon d={icon} /><span>{label}</span></a>
+              : <Link key={href} href={href} aria-current={active(href) ? 'page' : undefined}><Icon d={icon} /><span>{label}</span></Link>
           ))}
           <a href="#" onClick={(e) => { e.preventDefault(); signOut() }}><Icon d={I.out} /><span>Sign out</span></a>
         </nav>
         <div className="ba-who"><b>{me.role === 'partner' ? me.partner?.name : me.name}</b><span>{me.role === 'partner' ? 'Partner · Bitsy Auto' : `${me.email} · ${me.role}`}</span></div>
       </aside>
-      <main className="ba-main">{typeof children === 'function' ? children(me) : children}</main>
+      <main className={product === 'sales' ? 'ba-main ba-full' : 'ba-main'}>{typeof children === 'function' ? children(me) : children}</main>
     </div>
   )
 }

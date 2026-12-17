@@ -27,7 +27,11 @@ html[data-theme=dark],html[data-theme=dark] body{background:#0a0f1e;color:#e6ebf
 .ba-logo{display:flex;align-items:center;gap:10px;font:600 18px 'Space Grotesk',sans-serif;padding:0 8px}
 .ba-prod{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:1px solid var(--line);border-radius:10px;padding:3px}
 .ba-prod button{border:0;background:none;min-height:34px;border-radius:7px;font-size:13.5px;font-weight:500;cursor:pointer}
+.ba-prod a{display:grid;place-items:center;min-height:34px;border-radius:7px;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.ba-prod a:hover{background:var(--mist)}.ba-prod a[aria-current]{background:var(--g);color:#fff;font-weight:600}
 .ba-prod button[aria-pressed=true]{background:var(--g);color:#fff;font-weight:600}.ba-prod button:disabled{opacity:.45;cursor:default}
+.ba-main.ba-full{padding:0;overflow:hidden}.ba-main.ba-full>*{max-width:none}
+.ba-frame{display:block;width:100%;height:100%;border:0;background:#08090C}
 .ba-nav{display:flex;flex-direction:column;gap:2px}
 .ba-nav a{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500}
 .ba-nav a:hover{background:var(--mist)}.ba-nav a[aria-current=page]{background:var(--mist);color:var(--gd);font-weight:600}
