@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
-import { supabase } from '../lib/supabaseClient'
+import { supabase, loginConfigError } from '../lib/supabaseClient'
 import AuthCard from '../components/auto/AuthCard'
 
 export default function Login() {
@@ -35,6 +35,7 @@ export default function Login() {
 
   return (
     <AuthCard title={forgot ? 'Reset your password' : 'Sign in'}>
+      {loginConfigError && <div className="ba-alert">Sign-in is not set up: {loginConfigError} Then redeploy.</div>}
       {error && <div className="ba-alert">{error}</div>}
       {info && <div className="ba-banner">{info}</div>}
       <form onSubmit={forgot ? sendReset : signIn}>

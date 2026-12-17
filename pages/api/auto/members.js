@@ -1,11 +1,12 @@
 // Add or remove people: Q-KON Bytes team members and partner logins.
 // Logins live in the Bitsy Dashboard project; new people get an invite email to set their password.
-import { supabaseAdmin } from '../../../lib/supabaseAdmin'
+import { getSupabaseAdmin } from '../../../lib/supabaseAdmin'
 import { route, autoDb, must, body, isUuid, HttpError, audit } from '../../../lib/auto/server'
 
 const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
 
 async function findOrInvite(email, origin) {
+  const supabaseAdmin = getSupabaseAdmin()
   for (let page = 1; page <= 20; page++) {
     const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage: 1000 })
     if (error) throw new HttpError(500, 'Could not look up users.')
@@ -23,7 +24,7 @@ export default route({
     const b = body(req)
     const email = String(b.email || '').trim().toLowerCase()
     if (!emailOk(email)) throw new HttpError(400, 'Please enter a valid email address.')
-    if (!process.env.SUPABASE_SERVICE_ROLE_KEY) throw new HttpError(503, 'SUPABASE_SERVICE_ROLE_KEY is not set, so logins cannot be created.')
+    if (!getSupabaseAdmin()) throw new HttpError(503, 'SUPABASE_SERVICE_ROLE_KEY is not set, so logins cannot be created.')
     const origin = (process.env.APP_URL || `https://${req.headers.host}`).replace(/\/+$/, '')
 
     if (b.type === 'staff') {
